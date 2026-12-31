@@ -4,7 +4,8 @@ const translations = Array.from(document.querySelectorAll('main > section'));
 
 function browserLanguage() {
   for (const locale of navigator.languages || [navigator.language]) {
-    const code = locale.split('-')[0];
+    const code = locale.split('-')[0].toLowerCase();
+    if (code === 'pt') return 'pt-BR';
     if (code === 'zh') {
       return /^zh-(Hant|TW|HK|MO)/i.test(locale) ? 'zh-Hant' : 'zh-Hans';
     }
@@ -14,7 +15,8 @@ function browserLanguage() {
 }
 
 function showTranslation() {
-  const locale = location.hash.slice(1) || browserLanguage();
+  const fragment = location.hash.slice(1);
+  const locale = fragment === 'pt' ? 'pt-BR' : (fragment || browserLanguage());
   const current = translations.find(section => section.id === locale) || translations[0];
   for (const section of translations) section.hidden = section !== current;
 
